@@ -6,6 +6,18 @@ term loan assessment: one written application in, one of four outcomes out. The 
 agent that runs a procedure compiled from the same two documents. The agent is Claude Code in
 both.
 
+## Results
+
+**[`analysis.ipynb`](analysis.ipynb) is the analysis of our runs**: the five key findings, each
+with its evidence, then the method and every variant side by side. `analysis.html` is the same
+report as a page to open in a browser.
+
+- Finding 1: 100% correctness on the cheapest model.
+- Finding 2: 78% lower inference cost.
+- Finding 3: 25% fewer reasoning tokens.
+- Finding 4: 100% policy compliance, with every rule check recorded.
+- Finding 5: Complete auditing and analytics.
+
 ## The task
 
 | Path | What |

@@ -37,8 +37,10 @@ policy. Both agents are Claude Code, each run in its own container with no netwo
 model APIs, and both are scored by one script against one set of expected answers.
 
 It measures whether the answer was right, the tokens and cost, and the time, across 30
-applications in three tiers of difficulty. `analysis.html` is the results as figures; open it in
-a browser without running anything.
+applications in three tiers of difficulty. The results are in
+[`loan-bench-aip-demo/analysis.ipynb`](loan-bench-aip-demo/analysis.ipynb): five key findings,
+each with its evidence. `analysis.html` is the same report; open it in a browser without running
+anything.
 
 To run it you need Docker, Python, an Anthropic API key and a TypeSafe key for the decision
 model. `aip` 0.9.0 is installed from PyPI inside the container.
