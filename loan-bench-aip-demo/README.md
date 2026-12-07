@@ -1,11 +1,13 @@
 # The loan benchmark
 
-One task, done two ways, measured the same way. The task is Lantern Mutual's small-business
-term loan assessment: one written application in, one of four outcomes out. The two ways are a
-**baseline** agent that is handed the SOP and the policy and told to follow them, and an **AIP**
-agent that runs a procedure compiled from the same two documents. The agent is Claude Code in
-both. Each way of running the agent is called an arm. AIP has two: `aip-mcp`, the one in the
-results, and `aip` ([The arms](#the-arms)).
+This benchmark tests the ability of the
+[Agent Instruction Protocol](https://github.com/zach-blumenfeld/aip) (AIP) to improve agent
+correctness, policy compliance, inference costs and auditability. We use a simple loan
+application scenario, where an agent (currently Claude Code) follows an SOP and policy rules to
+approve, decline, escalate, or return a customer's loan application. We simulate loan
+applications stratified by difficulty (easy, medium, hard) with known outcomes according to an
+SOP and policy document. We test Claude Code with and without access to AIP using Haiku and
+Sonnet.
 
 ## Results
 
