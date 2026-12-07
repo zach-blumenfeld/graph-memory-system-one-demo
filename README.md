@@ -39,7 +39,8 @@ model APIs, and both are scored by one script against one set of expected answer
 It measures whether the answer was right, the tokens and cost, and the time, across 30
 applications in three tiers of difficulty. The results are in
 [`loan-bench-aip-demo/analysis.ipynb`](loan-bench-aip-demo/analysis.ipynb): five key findings,
-each with its evidence. `analysis.html` is the same report; open it in a browser without running
+each with its evidence. The same report is there as
+[`analysis.pdf`](loan-bench-aip-demo/analysis.pdf) and as `analysis.html`, to read without running
 anything.
 
 To run it you need Docker, Python, an Anthropic API key and a TypeSafe key for the decision

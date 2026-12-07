@@ -21,293 +21,251 @@
   ]
  },
  {
-  "question": "How sure was the decision model on each judgment rule, across every run?",
+  "question": "How sure was the decision model on each judgment rule, across every run? The probability that the rule holds.",
   "rows": [
    {
     "rule": "J1",
     "holds": false,
     "decisions": 15,
-    "least_sure": 0.96,
-    "average": 0.97
+    "lowest": 0.01,
+    "average": 0.01,
+    "highest": 0.02
    },
    {
     "rule": "J1",
     "holds": true,
     "decisions": 70,
-    "least_sure": 0.78,
-    "average": 0.94
+    "lowest": 0.89,
+    "average": 0.97,
+    "highest": 0.99
    },
    {
     "rule": "J2",
     "holds": false,
     "decisions": 10,
-    "least_sure": 0.74,
-    "average": 0.79
+    "lowest": 0.09,
+    "average": 0.11,
+    "highest": 0.13
    },
    {
     "rule": "J2",
     "holds": true,
     "decisions": 75,
-    "least_sure": 0.84,
-    "average": 0.95
+    "lowest": 0.92,
+    "average": 0.98,
+    "highest": 0.99
    },
    {
     "rule": "J3",
     "holds": false,
     "decisions": 10,
-    "least_sure": 0.86,
-    "average": 0.91
+    "lowest": 0.02,
+    "average": 0.05,
+    "highest": 0.07
    },
    {
     "rule": "J3",
     "holds": true,
     "decisions": 75,
-    "least_sure": 0.64,
-    "average": 0.93
+    "lowest": 0.82,
+    "average": 0.97,
+    "highest": 0.99
    },
    {
     "rule": "J4",
     "holds": false,
     "decisions": 5,
-    "least_sure": 0.96,
-    "average": 0.96
+    "lowest": 0.02,
+    "average": 0.02,
+    "highest": 0.02
    },
    {
     "rule": "J4",
     "holds": true,
     "decisions": 80,
-    "least_sure": 0.66,
-    "average": 0.92
+    "lowest": 0.83,
+    "average": 0.96,
+    "highest": 0.99
    },
    {
     "rule": "J5",
     "holds": false,
     "decisions": 10,
-    "least_sure": 0.78,
-    "average": 0.88
+    "lowest": 0.03,
+    "average": 0.06,
+    "highest": 0.11
    },
    {
     "rule": "J5",
     "holds": true,
     "decisions": 75,
-    "least_sure": 0.54,
-    "average": 0.8
+    "lowest": 0.77,
+    "average": 0.9,
+    "highest": 0.95
    }
   ]
  },
  {
-  "question": "Which approvals were close calls: approved, with a judgment rule answered at under 0.85 confidence?",
+  "question": "Which approvals were close calls: approved, with a judgment rule's probability under 0.90? The bar is 0.75.",
   "rows": [
    {
     "application": "APP-2210",
     "rule": "J5",
     "runs": 5,
-    "least_sure": 0.68
+    "lowest": 0.84
    },
    {
     "application": "APP-2201",
     "rule": "J3",
-    "runs": 5,
-    "least_sure": 0.72
+    "runs": 2,
+    "lowest": 0.86
    },
    {
     "application": "APP-2006",
     "rule": "J5",
-    "runs": 5,
-    "least_sure": 0.76
-   },
-   {
-    "application": "APP-2110",
-    "rule": "J5",
-    "runs": 5,
-    "least_sure": 0.76
+    "runs": 2,
+    "lowest": 0.88
    },
    {
     "application": "APP-2110",
     "rule": "J3",
-    "runs": 5,
-    "least_sure": 0.76
+    "runs": 1,
+    "lowest": 0.88
+   },
+   {
+    "application": "APP-2110",
+    "rule": "J5",
+    "runs": 2,
+    "lowest": 0.88
    },
    {
     "application": "APP-2110",
     "rule": "J1",
-    "runs": 5,
-    "least_sure": 0.78
+    "runs": 1,
+    "lowest": 0.89
    },
    {
     "application": "APP-2201",
     "rule": "J1",
-    "runs": 3,
-    "least_sure": 0.78
-   },
-   {
-    "application": "APP-2101",
-    "rule": "J5",
-    "runs": 4,
-    "least_sure": 0.8
-   },
-   {
-    "application": "APP-2104",
-    "rule": "J5",
     "runs": 1,
-    "least_sure": 0.82
-   },
-   {
-    "application": "APP-2201",
-    "rule": "J5",
-    "runs": 5,
-    "least_sure": 0.82
-   },
-   {
-    "application": "APP-2110",
-    "rule": "J2",
-    "runs": 1,
-    "least_sure": 0.84
+    "lowest": 0.89
    }
   ]
  },
  {
-  "question": "Does the same application get the same judgment every time? Rules where the answer or the confidence moved between runs.",
+  "question": "Does the same application get the same judgment every time? Rules where the probability moved between runs, and whether it crossed the 0.75 bar.",
   "rows": [
    {
     "application": "APP-2005",
     "rule": "J5",
     "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.54,
-    "high": 0.74
+    "low": 0.77,
+    "high": 0.87,
+    "crossed_bar": false
    },
    {
     "application": "APP-2207",
     "rule": "J3",
     "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.64,
-    "high": 0.8
+    "low": 0.82,
+    "high": 0.9,
+    "crossed_bar": false
    },
    {
     "application": "APP-2201",
     "rule": "J1",
     "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.78,
-    "high": 0.9
+    "low": 0.89,
+    "high": 0.95,
+    "crossed_bar": false
    },
    {
     "application": "APP-2004",
     "rule": "J5",
     "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.68,
-    "high": 0.78
+    "low": 0.84,
+    "high": 0.89,
+    "crossed_bar": false
    },
    {
     "application": "APP-2201",
     "rule": "J3",
     "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.72,
-    "high": 0.82
-   },
-   {
-    "application": "APP-2004",
-    "rule": "J4",
-    "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.82,
-    "high": 0.9
-   },
-   {
-    "application": "APP-2104",
-    "rule": "J5",
-    "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.82,
-    "high": 0.9
-   },
-   {
-    "application": "APP-2208",
-    "rule": "J5",
-    "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.72,
-    "high": 0.8
-   },
-   {
-    "application": "APP-2101",
-    "rule": "J5",
-    "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.8,
-    "high": 0.88
-   },
-   {
-    "application": "APP-2107",
-    "rule": "J5",
-    "runs": 5,
-    "answers": [
-     false
-    ],
-    "low": 0.78,
-    "high": 0.86
+    "low": 0.86,
+    "high": 0.91,
+    "crossed_bar": false
    },
    {
     "application": "APP-2110",
     "rule": "J3",
     "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.76,
-    "high": 0.84
+    "low": 0.88,
+    "high": 0.92,
+    "crossed_bar": false
    },
    {
-    "application": "APP-2008",
-    "rule": "J2",
+    "application": "APP-2208",
+    "rule": "J5",
     "runs": 5,
-    "answers": [
-     false
-    ],
-    "low": 0.74,
-    "high": 0.8
+    "low": 0.86,
+    "high": 0.9,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2107",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.07,
+    "high": 0.11,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2004",
+    "rule": "J4",
+    "runs": 5,
+    "low": 0.91,
+    "high": 0.95,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2101",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.9,
+    "high": 0.94,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2104",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.91,
+    "high": 0.95,
+    "crossed_bar": false
    },
    {
     "application": "APP-2110",
     "rule": "J5",
     "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.76,
-    "high": 0.82
+    "low": 0.88,
+    "high": 0.91,
+    "crossed_bar": false
    },
    {
     "application": "APP-2209",
     "rule": "J5",
     "runs": 5,
-    "answers": [
-     true
-    ],
-    "low": 0.76,
-    "high": 0.82
+    "low": 0.88,
+    "high": 0.91,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2008",
+    "rule": "J2",
+    "runs": 5,
+    "low": 0.1,
+    "high": 0.13,
+    "crossed_bar": false
    }
   ]
  },

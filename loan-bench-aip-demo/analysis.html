@@ -7929,7 +7929,6 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs jp-mod-noInput" id="cell-id=712af4cf">
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=200e5f8a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8063,9 +8062,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li><strong>Every AIP decision followed the policy:</strong> 150 of 150 outcomes and 150 of 150 lists of failed rules and missing items were right (finding 1).</li>
+<li><strong>Every AIP decision on Haiku at low effort followed the policy:</strong> 150 of 150 outcomes and 150 of 150 lists of failed rules and missing items were right (finding 1).</li>
 <li><strong>With AIP: 130 of 130 runs</strong> that had rules to check hold a result for every one, each with its figure or its probability.</li>
-<li><strong>Each rule check is a step in the procedure,</strong> so the agent cannot skip one, and the run cannot finish without a result for each.</li>
+<li><strong>Each rule check happens inside a step of the procedure,</strong> so the agent cannot skip one, and the run cannot finish without a result for each.</li>
 <li><strong>Without AIP: 8% of runs on Haiku at low effort, 15% on Haiku at max effort and 12% on Sonnet</strong> leave at least one required rule out of the answer.</li>
 <li><strong>How a rule counts:</strong> for a baseline, the answer names it or covers it with a phrase such as "H1-H7 all pass". For AIP, the run file holds its result.</li>
 </ul>
@@ -8118,22 +8117,22 @@ a.anchor-link {
 <td>one Cypher query, 4 lines</td>
 </tr>
 <tr>
-<th>How sure was the decision model on each judgment rule, across every run?</th>
+<th>How sure was the decision model on each judgment rule, across every run? The probability that the rule holds.</th>
 <td>A model reads every run's note, one call a run. A number for all five rules is there in 2% to 85% of runs.</td>
 <td>Yes, one call a run</td>
-<td>one Cypher query, 5 lines</td>
-</tr>
-<tr>
-<th>Which approvals were close calls: approved, with a judgment rule answered at under 0.85 confidence?</th>
-<td>Not answerable: it needs a confidence for every rule on every approval.</td>
-<td>Cannot be answered</td>
-<td>one Cypher query, 6 lines</td>
-</tr>
-<tr>
-<th>Does the same application get the same judgment every time? Rules where the answer or the confidence moved between runs.</th>
-<td>Compare the repeats' rule lists in code. Shows a changed answer, not a drifting confidence.</td>
-<td>No</td>
 <td>one Cypher query, 7 lines</td>
+</tr>
+<tr>
+<th>Which approvals were close calls: approved, with a judgment rule's probability under 0.90? The bar is 0.75.</th>
+<td>Not answerable: it needs a probability for every rule on every approval.</td>
+<td>Cannot be answered</td>
+<td>one Cypher query, 8 lines</td>
+</tr>
+<tr>
+<th>Does the same application get the same judgment every time? Rules where the probability moved between runs, and whether it crossed the 0.75 bar.</th>
+<td>Compare the repeats' rule lists in code. Shows a changed answer, not a drifting probability.</td>
+<td>No</td>
+<td>one Cypher query, 9 lines</td>
 </tr>
 <tr>
 <th>Where does a run's time go, step by step?</th>
@@ -8161,8 +8160,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li><strong>With AIP the runs are a graph on the server,</strong> and each of the six questions was one Cypher query of three to six lines, with no model involved.</li>
-<li><strong>Without AIP, two were unanswerable:</strong> which approvals were close calls, and where a run's time goes step by step. The baseline records no confidence for each rule and has no steps.</li>
+<li><strong>With AIP the runs are a graph on the server,</strong> and each of the six questions was one Cypher query of three to nine lines, with no model involved.</li>
+<li><strong>Without AIP, two were unanswerable:</strong> which approvals were close calls, and where a run's time goes step by step. The baseline records no probability for each rule and has no steps.</li>
 <li><strong>One needed an LLM call for every run:</strong> how sure the judgment was on each rule, which has to be read out of each note.</li>
 <li><strong>Reading the baselines' notes for the audit in section 6 took 360 LLM calls,</strong> one per run. The same figures for AIP were read from fields.</li>
 </ul>
@@ -8603,7 +8602,7 @@ a.anchor-link {
 <ul>
 <li><strong>Input, not cached:</strong> new text sent to the model at full price.</li>
 <li><strong>Cache write:</strong> text sent for the first time and stored, at a small premium.</li>
-<li><strong>Cache read:</strong> stored text read again on a later request, at about a tenth of the input price.</li>
+<li><strong>Cache read:</strong> stored text read again on a later request, at a tenth of the input price on Haiku and a twentieth on Sonnet.</li>
 <li><strong>Output, visible</strong> and <strong>thinking:</strong> what the model writes and what it reasons, both at the output price, the dearest.</li>
 </ul>
 </div>
@@ -8986,9 +8985,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li><strong>Token counts and cost do not move together.</strong> Most tokens in a run are cache reads, the cheapest kind; most of the cost is output and thinking, the dearest.</li>
+<li><strong>Token counts and cost do not move together.</strong> At low effort most tokens in a run are cache reads, the cheapest kind; most of the cost is output and thinking, the dearest.</li>
 <li><strong>Where a variant spends decides its bill.</strong> At low effort most of the cost is visible output, then thinking or cache writes. At max effort on Haiku, thinking alone is 73% to 85% of the cost.</li>
-<li><strong>AIP moves cost from thinking to cache writes.</strong> On Haiku at low effort thinking falls from 38% of the cost to 15% and cache writes rise from 14% to 33%.</li>
+<li><strong>With AIP, cache writes take a larger share of the cost and thinking a smaller one.</strong> On Haiku at low effort thinking falls from 38% of the cost to 15% and cache writes rise from 14% to 33%.</li>
 </ul>
 </div>
 </div>
@@ -9259,7 +9258,6 @@ a.anchor-link {
 <li><strong>Without AIP,</strong> a run leaves a trace (the files read, the model's turns) and the answer it returned, whose reasons are a note in prose.</li>
 <li><strong>With AIP,</strong> a run leaves a record of every step and its result, and on a server those records are a graph that can be queried.</li>
 </ul>
-<p><strong>The headline measure for this section is still to be chosen.</strong> Candidates, all measured below: the share of runs whose record accounts for every required rule; the share of an auditor's questions the record answers without a model reading it; the share of judgment rules with a recorded probability.</p>
 <h3 id="Does-the-record-account-for-every-rule?">Does the record account for every rule?<a class="anchor-link" href="#Does-the-record-account-for-every-rule?">¶</a></h3><ul>
 <li><strong>Applications answered the same way every run:</strong> every run of an application gave the same outcome, rules and missing items.</li>
 <li><strong>Required rule checks on the record:</strong> the policy requires all twelve checks for an application that reaches the judgment rules, the seven hard rules for a decline, and none for a return. For a baseline a rule counts if the answer names it or covers it with a phrase such as "H1-H7 all pass". For AIP it counts if the run file holds a result for it.</li>
@@ -9355,7 +9353,7 @@ a.anchor-link {
 <tr>
 <td>Which other decisions turned on the same rule or a figure near the line?</td>
 <td><strong>By reading.</strong> A text search through the notes.</td>
-<td><strong>By query.</strong> The rule, figure and probability are fields.</td>
+<td><strong>By query.</strong> The rule and its probability are fields.</td>
 </tr>
 </tbody>
 </table>
@@ -9373,7 +9371,7 @@ a.anchor-link {
 <ul>
 <li><strong>For the baselines,</strong> a model (Claude Sonnet, <code>bench/extract.py</code>) read each answer and copied out the figures it states, with nothing worked out. That is the reading an auditor would have to do. Each figure is then checked against the form.</li>
 <li><strong>For AIP,</strong> the figures are read from fields of the run file.</li>
-<li><strong>A figure counts</strong> when the record states it and it matches the form: exact for the amount, term and score, within 0.01 for coverage, within half a point for size, and within a year for time in business.</li>
+<li><strong>A figure counts</strong> when the record states it and it matches the form: exact for the amount, term and score, within 0.01 for coverage, within 0.6 of a point for size, and within a year for time in business.</li>
 </ul>
 </div>
 </div>
@@ -9471,7 +9469,7 @@ a.anchor-link {
 <li><strong>A small share of stated figures are wrong.</strong> For example, one Sonnet note says "11 years in business" for a business the form shows as 8 years 8 months old. AIP's figures come from a script.</li>
 <li><strong>Getting these numbers out of the baselines took a model call per run.</strong> That reading step is the cost of analytics without a record.</li>
 </ul>
-<h3 id="Analytics:-a-question-as-a-query">Analytics: a question as a query<a class="anchor-link" href="#Analytics:-a-question-as-a-query">¶</a></h3><p>With AIP the runs are a graph on the server: a <code>Run</code> has <code>Entry</code> nodes for its steps, and a decision's <code>Entry</code> gave an <code>Answer</code> with a value and a confidence. A question about every run is one Cypher query. Without it, the same question starts by reading each run's note.</p>
+<h3 id="Analytics:-a-question-as-a-query">Analytics: a question as a query<a class="anchor-link" href="#Analytics:-a-question-as-a-query">¶</a></h3><p>With AIP the runs are a graph on the server: a <code>Run</code> has <code>Entry</code> nodes for its steps, and a decision's <code>Entry</code> gave an <code>Answer</code> with a value and a confidence. The queries turn that confidence back into the probability the 0.75 bar reads. A question about every run is one Cypher query. Without it, the same question starts by reading each run's note.</p>
 <p>To build this, the 150 saved run files were posted to an aip server (<code>bench/load_runs.py</code>) and the queries run against its graph (<code>bench/queries/</code>). The answers shown are what the queries returned.</p>
 </div>
 </div>
@@ -9541,10 +9539,12 @@ ORDER BY runs DESC</pre></div></td></tr></table></div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="tex2jax_ignore"><h4 style="margin:22px 0 6px">2. How sure was the decision model on each judgment rule, across every run?</h4><table style="width:100%;border-collapse:collapse"><tr><td style="width:34%;vertical-align:top;text-align:left;padding:0 14px 0 0"><div style="border-top:4px solid #2a78d6;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">Without AIP</div><div style="color:#0b0b0b">Not recorded. A model has to read each officer note for a stated confidence (bench/extract.py, one call per run); Sonnet's notes give a number for all five rules in 16% of runs, and it is the model's own estimate.</div></div></td><td style="vertical-align:top;text-align:left;padding:0"><div style="border-top:4px solid #eb6834;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">With AIP: one query</div><pre style="margin:0;font-size:12px;white-space:pre-wrap;color:#0b0b0b;background:transparent">MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]-&gt;(e:Entry {step: 'judge_rule'})-[:GAVE]-&gt;(a:Answer)
+<div class="tex2jax_ignore"><h4 style="margin:22px 0 6px">2. How sure was the decision model on each judgment rule, across every run? The probability that the rule holds.</h4><table style="width:100%;border-collapse:collapse"><tr><td style="width:34%;vertical-align:top;text-align:left;padding:0 14px 0 0"><div style="border-top:4px solid #2a78d6;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">Without AIP</div><div style="color:#0b0b0b">Not recorded. A model has to read each officer note for a stated probability (bench/extract.py, one call per run); Sonnet's notes give a number for all five rules in 16% of runs, and it is the model's own estimate.</div></div></td><td style="vertical-align:top;text-align:left;padding:0"><div style="border-top:4px solid #eb6834;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">With AIP: one query</div><pre style="margin:0;font-size:12px;white-space:pre-wrap;color:#0b0b0b;background:transparent">MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]-&gt;(e:Entry {step: 'judge_rule'})-[:GAVE]-&gt;(a:Answer)
 WHERE r.session IS NOT NULL
-RETURN 'J' + toString(e.pass + 1) AS rule, a.value AS holds, count(*) AS decisions,
-       round(min(a.confidence), 2) AS least_sure, round(avg(a.confidence), 2) AS average
+WITH 'J' + toString(e.pass + 1) AS rule, a.value AS holds,
+     CASE WHEN a.value THEN (1 + a.confidence) / 2 ELSE (1 - a.confidence) / 2 END AS probability
+RETURN rule, holds, count(*) AS decisions, round(min(probability), 2) AS lowest,
+       round(avg(probability), 2) AS average, round(max(probability), 2) AS highest
 ORDER BY rule, holds</pre></div></td></tr></table></div>
 </div>
 </div>
@@ -9571,8 +9571,9 @@ ORDER BY rule, holds</pre></div></td></tr></table></div>
 <th>rule</th>
 <th>holds</th>
 <th>decisions</th>
-<th>least_sure</th>
+<th>lowest</th>
 <th>average</th>
+<th>highest</th>
 </tr>
 </thead>
 <tbody>
@@ -9581,80 +9582,90 @@ ORDER BY rule, holds</pre></div></td></tr></table></div>
 <td>J1</td>
 <td>False</td>
 <td>15</td>
-<td>0.96</td>
-<td>0.97</td>
+<td>0.01</td>
+<td>0.01</td>
+<td>0.02</td>
 </tr>
 <tr>
 <th>1</th>
 <td>J1</td>
 <td>True</td>
 <td>70</td>
-<td>0.78</td>
-<td>0.94</td>
+<td>0.89</td>
+<td>0.97</td>
+<td>0.99</td>
 </tr>
 <tr>
 <th>2</th>
 <td>J2</td>
 <td>False</td>
 <td>10</td>
-<td>0.74</td>
-<td>0.79</td>
+<td>0.09</td>
+<td>0.11</td>
+<td>0.13</td>
 </tr>
 <tr>
 <th>3</th>
 <td>J2</td>
 <td>True</td>
 <td>75</td>
-<td>0.84</td>
-<td>0.95</td>
+<td>0.92</td>
+<td>0.98</td>
+<td>0.99</td>
 </tr>
 <tr>
 <th>4</th>
 <td>J3</td>
 <td>False</td>
 <td>10</td>
-<td>0.86</td>
-<td>0.91</td>
+<td>0.02</td>
+<td>0.05</td>
+<td>0.07</td>
 </tr>
 <tr>
 <th>5</th>
 <td>J3</td>
 <td>True</td>
 <td>75</td>
-<td>0.64</td>
-<td>0.93</td>
+<td>0.82</td>
+<td>0.97</td>
+<td>0.99</td>
 </tr>
 <tr>
 <th>6</th>
 <td>J4</td>
 <td>False</td>
 <td>5</td>
-<td>0.96</td>
-<td>0.96</td>
+<td>0.02</td>
+<td>0.02</td>
+<td>0.02</td>
 </tr>
 <tr>
 <th>7</th>
 <td>J4</td>
 <td>True</td>
 <td>80</td>
-<td>0.66</td>
-<td>0.92</td>
+<td>0.83</td>
+<td>0.96</td>
+<td>0.99</td>
 </tr>
 <tr>
 <th>8</th>
 <td>J5</td>
 <td>False</td>
 <td>10</td>
-<td>0.78</td>
-<td>0.88</td>
+<td>0.03</td>
+<td>0.06</td>
+<td>0.11</td>
 </tr>
 <tr>
 <th>9</th>
 <td>J5</td>
 <td>True</td>
 <td>75</td>
-<td>0.54</td>
-<td>0.80</td>
+<td>0.77</td>
+<td>0.90</td>
+<td>0.95</td>
 </tr>
 </tbody>
 </table>
@@ -9663,12 +9674,14 @@ ORDER BY rule, holds</pre></div></td></tr></table></div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="tex2jax_ignore"><h4 style="margin:22px 0 6px">3. Which approvals were close calls: approved, with a judgment rule answered at under 0.85 confidence?</h4><table style="width:100%;border-collapse:collapse"><tr><td style="width:34%;vertical-align:top;text-align:left;padding:0 14px 0 0"><div style="border-top:4px solid #2a78d6;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">Without AIP</div><div style="color:#0b0b0b">Not answerable from most records: needs a confidence for every rule on every approval.</div></div></td><td style="vertical-align:top;text-align:left;padding:0"><div style="border-top:4px solid #eb6834;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">With AIP: one query</div><pre style="margin:0;font-size:12px;white-space:pre-wrap;color:#0b0b0b;background:transparent">MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]-&gt;(:Entry {step: 'approve'})
+<div class="tex2jax_ignore"><h4 style="margin:22px 0 6px">3. Which approvals were close calls: approved, with a judgment rule's probability under 0.90? The bar is 0.75.</h4><table style="width:100%;border-collapse:collapse"><tr><td style="width:34%;vertical-align:top;text-align:left;padding:0 14px 0 0"><div style="border-top:4px solid #2a78d6;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">Without AIP</div><div style="color:#0b0b0b">Not answerable from most records: needs a probability for every rule on every approval.</div></div></td><td style="vertical-align:top;text-align:left;padding:0"><div style="border-top:4px solid #eb6834;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">With AIP: one query</div><pre style="margin:0;font-size:12px;white-space:pre-wrap;color:#0b0b0b;background:transparent">MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]-&gt;(:Entry {step: 'approve'})
 MATCH (r)-[:HAS_ENTRY]-&gt;(e:Entry {step: 'judge_rule'})-[:GAVE]-&gt;(a:Answer)
-WHERE a.confidence &lt; 0.85
-RETURN r.session AS application, 'J' + toString(e.pass + 1) AS rule,
-       count(DISTINCT r) AS runs, round(min(a.confidence), 2) AS least_sure
-ORDER BY least_sure</pre></div></td></tr></table></div>
+WHERE r.session IS NOT NULL
+WITH r, 'J' + toString(e.pass + 1) AS rule,
+     CASE WHEN a.value THEN (1 + a.confidence) / 2 ELSE (1 - a.confidence) / 2 END AS probability
+WHERE probability &lt; 0.90
+RETURN r.session AS application, rule, count(DISTINCT r) AS runs, round(min(probability), 2) AS lowest
+ORDER BY lowest, application, rule</pre></div></td></tr></table></div>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9694,7 +9707,7 @@ ORDER BY least_sure</pre></div></td></tr></table></div>
 <th>application</th>
 <th>rule</th>
 <th>runs</th>
-<th>least_sure</th>
+<th>lowest</th>
 </tr>
 </thead>
 <tbody>
@@ -9703,77 +9716,49 @@ ORDER BY least_sure</pre></div></td></tr></table></div>
 <td>APP-2210</td>
 <td>J5</td>
 <td>5</td>
-<td>0.68</td>
+<td>0.84</td>
 </tr>
 <tr>
 <th>1</th>
 <td>APP-2201</td>
 <td>J3</td>
-<td>5</td>
-<td>0.72</td>
+<td>2</td>
+<td>0.86</td>
 </tr>
 <tr>
 <th>2</th>
 <td>APP-2006</td>
 <td>J5</td>
-<td>5</td>
-<td>0.76</td>
+<td>2</td>
+<td>0.88</td>
 </tr>
 <tr>
 <th>3</th>
 <td>APP-2110</td>
-<td>J5</td>
-<td>5</td>
-<td>0.76</td>
+<td>J3</td>
+<td>1</td>
+<td>0.88</td>
 </tr>
 <tr>
 <th>4</th>
 <td>APP-2110</td>
-<td>J3</td>
-<td>5</td>
-<td>0.76</td>
+<td>J5</td>
+<td>2</td>
+<td>0.88</td>
 </tr>
 <tr>
 <th>5</th>
 <td>APP-2110</td>
 <td>J1</td>
-<td>5</td>
-<td>0.78</td>
+<td>1</td>
+<td>0.89</td>
 </tr>
 <tr>
 <th>6</th>
 <td>APP-2201</td>
 <td>J1</td>
-<td>3</td>
-<td>0.78</td>
-</tr>
-<tr>
-<th>7</th>
-<td>APP-2101</td>
-<td>J5</td>
-<td>4</td>
-<td>0.80</td>
-</tr>
-<tr>
-<th>8</th>
-<td>APP-2104</td>
-<td>J5</td>
 <td>1</td>
-<td>0.82</td>
-</tr>
-<tr>
-<th>9</th>
-<td>APP-2201</td>
-<td>J5</td>
-<td>5</td>
-<td>0.82</td>
-</tr>
-<tr>
-<th>10</th>
-<td>APP-2110</td>
-<td>J2</td>
-<td>1</td>
-<td>0.84</td>
+<td>0.89</td>
 </tr>
 </tbody>
 </table>
@@ -9782,13 +9767,15 @@ ORDER BY least_sure</pre></div></td></tr></table></div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div class="tex2jax_ignore"><h4 style="margin:22px 0 6px">4. Does the same application get the same judgment every time? Rules where the answer or the confidence moved between runs.</h4><table style="width:100%;border-collapse:collapse"><tr><td style="width:34%;vertical-align:top;text-align:left;padding:0 14px 0 0"><div style="border-top:4px solid #2a78d6;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">Without AIP</div><div style="color:#0b0b0b">Compare the failed_rules lists of the repeats, which shows a changed answer but not a drifting confidence.</div></div></td><td style="vertical-align:top;text-align:left;padding:0"><div style="border-top:4px solid #eb6834;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">With AIP: one query</div><pre style="margin:0;font-size:12px;white-space:pre-wrap;color:#0b0b0b;background:transparent">MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]-&gt;(e:Entry {step: 'judge_rule'})-[:GAVE]-&gt;(a:Answer)
+<div class="tex2jax_ignore"><h4 style="margin:22px 0 6px">4. Does the same application get the same judgment every time? Rules where the probability moved between runs, and whether it crossed the 0.75 bar.</h4><table style="width:100%;border-collapse:collapse"><tr><td style="width:34%;vertical-align:top;text-align:left;padding:0 14px 0 0"><div style="border-top:4px solid #2a78d6;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">Without AIP</div><div style="color:#0b0b0b">Compare the failed_rules lists of the repeats, which shows a changed answer but not a drifting probability.</div></div></td><td style="vertical-align:top;text-align:left;padding:0"><div style="border-top:4px solid #eb6834;background:#fcfcfb;padding:10px 12px"><div style="font-weight:700;color:#0b0b0b;margin-bottom:4px">With AIP: one query</div><pre style="margin:0;font-size:12px;white-space:pre-wrap;color:#0b0b0b;background:transparent">MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]-&gt;(e:Entry {step: 'judge_rule'})-[:GAVE]-&gt;(a:Answer)
 WHERE r.session IS NOT NULL
-WITH r.session AS application, 'J' + toString(e.pass + 1) AS rule, collect(DISTINCT a.value) AS answers,
-     min(a.confidence) AS low, max(a.confidence) AS high, count(*) AS runs
-WHERE size(answers) &gt; 1 OR high - low &gt;= 0.05
-RETURN application, rule, runs, answers, round(low, 2) AS low, round(high, 2) AS high
-ORDER BY high - low DESC</pre></div></td></tr></table></div>
+WITH r.session AS application, 'J' + toString(e.pass + 1) AS rule,
+     CASE WHEN a.value THEN (1 + a.confidence) / 2 ELSE (1 - a.confidence) / 2 END AS probability
+WITH application, rule, count(*) AS runs, min(probability) AS low, max(probability) AS high
+WHERE high - low &gt;= 0.025
+RETURN application, rule, runs, round(low, 2) AS low, round(high, 2) AS high,
+       low &lt;= 0.75 AND high &gt; 0.75 AS crossed_bar
+ORDER BY high - low DESC, application, rule</pre></div></td></tr></table></div>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9814,9 +9801,9 @@ ORDER BY high - low DESC</pre></div></td></tr></table></div>
 <th>application</th>
 <th>rule</th>
 <th>runs</th>
-<th>answers</th>
 <th>low</th>
 <th>high</th>
+<th>crossed_bar</th>
 </tr>
 </thead>
 <tbody>
@@ -9825,108 +9812,108 @@ ORDER BY high - low DESC</pre></div></td></tr></table></div>
 <td>APP-2005</td>
 <td>J5</td>
 <td>5</td>
-<td>[True]</td>
-<td>0.54</td>
-<td>0.74</td>
+<td>0.77</td>
+<td>0.87</td>
+<td>False</td>
 </tr>
 <tr>
 <th>1</th>
 <td>APP-2207</td>
 <td>J3</td>
 <td>5</td>
-<td>[True]</td>
-<td>0.64</td>
-<td>0.80</td>
+<td>0.82</td>
+<td>0.90</td>
+<td>False</td>
 </tr>
 <tr>
 <th>2</th>
 <td>APP-2201</td>
 <td>J1</td>
 <td>5</td>
-<td>[True]</td>
-<td>0.78</td>
-<td>0.90</td>
+<td>0.89</td>
+<td>0.95</td>
+<td>False</td>
 </tr>
 <tr>
 <th>3</th>
 <td>APP-2004</td>
 <td>J5</td>
 <td>5</td>
-<td>[True]</td>
-<td>0.68</td>
-<td>0.78</td>
+<td>0.84</td>
+<td>0.89</td>
+<td>False</td>
 </tr>
 <tr>
 <th>4</th>
 <td>APP-2201</td>
 <td>J3</td>
 <td>5</td>
-<td>[True]</td>
-<td>0.72</td>
-<td>0.82</td>
+<td>0.86</td>
+<td>0.91</td>
+<td>False</td>
 </tr>
 <tr>
 <th>5</th>
-<td>APP-2004</td>
-<td>J4</td>
-<td>5</td>
-<td>[True]</td>
-<td>0.82</td>
-<td>0.90</td>
-</tr>
-<tr>
-<th>6</th>
-<td>APP-2104</td>
-<td>J5</td>
-<td>5</td>
-<td>[True]</td>
-<td>0.82</td>
-<td>0.90</td>
-</tr>
-<tr>
-<th>7</th>
-<td>APP-2208</td>
-<td>J5</td>
-<td>5</td>
-<td>[True]</td>
-<td>0.72</td>
-<td>0.80</td>
-</tr>
-<tr>
-<th>8</th>
-<td>APP-2101</td>
-<td>J5</td>
-<td>5</td>
-<td>[True]</td>
-<td>0.80</td>
-<td>0.88</td>
-</tr>
-<tr>
-<th>9</th>
-<td>APP-2107</td>
-<td>J5</td>
-<td>5</td>
-<td>[False]</td>
-<td>0.78</td>
-<td>0.86</td>
-</tr>
-<tr>
-<th>10</th>
 <td>APP-2110</td>
 <td>J3</td>
 <td>5</td>
-<td>[True]</td>
-<td>0.76</td>
-<td>0.84</td>
+<td>0.88</td>
+<td>0.92</td>
+<td>False</td>
+</tr>
+<tr>
+<th>6</th>
+<td>APP-2208</td>
+<td>J5</td>
+<td>5</td>
+<td>0.86</td>
+<td>0.90</td>
+<td>False</td>
+</tr>
+<tr>
+<th>7</th>
+<td>APP-2107</td>
+<td>J5</td>
+<td>5</td>
+<td>0.07</td>
+<td>0.11</td>
+<td>False</td>
+</tr>
+<tr>
+<th>8</th>
+<td>APP-2004</td>
+<td>J4</td>
+<td>5</td>
+<td>0.91</td>
+<td>0.95</td>
+<td>False</td>
+</tr>
+<tr>
+<th>9</th>
+<td>APP-2101</td>
+<td>J5</td>
+<td>5</td>
+<td>0.90</td>
+<td>0.94</td>
+<td>False</td>
+</tr>
+<tr>
+<th>10</th>
+<td>APP-2104</td>
+<td>J5</td>
+<td>5</td>
+<td>0.91</td>
+<td>0.95</td>
+<td>False</td>
 </tr>
 <tr>
 <th>11</th>
-<td>APP-2008</td>
-<td>J2</td>
+<td>APP-2110</td>
+<td>J5</td>
 <td>5</td>
-<td>[False]</td>
-<td>0.74</td>
-<td>0.80</td>
+<td>0.88</td>
+<td>0.91</td>
+<td>False</td>
 </tr>
 </tbody>
 </table>
@@ -10092,9 +10079,9 @@ RETURN r.name AS procedure, r.revision AS revision, left(r.bundle_id, 12) AS bun
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>What the queries turned up, which no chart above shows:</p>
 <ul>
-<li><strong>J5, "the story matches the form", is the rule the decision model is least sure of.</strong> Its average confidence when the rule holds is 0.80, against 0.92 to 0.95 for the others. It is also the rule behind the one AIP miss on Sonnet. That points at the rule's wording, or at its 0.75 bar, as the next thing to tune.</li>
-<li><strong>The answers never flip between runs, but the confidence drifts</strong> by up to 0.2 on the same application and rule.</li>
-<li><strong>The agent's one step, writing the messages, is nearly all of a run's time:</strong> about 6 seconds, against a sixth of a second for a decision and hundredths for a script.</li>
+<li><strong>J5, "the story matches the form", is the rule the decision model is least sure of.</strong> Its average probability when the rule holds is 0.90, against 0.96 to 0.98 for the others. It is also the rule behind the one AIP miss on Sonnet. That points at the rule's wording, or at its 0.75 bar, as the next thing to tune.</li>
+<li><strong>The answers never flip between runs, and no probability crosses the 0.75 bar.</strong> It drifts by up to 0.1 on the same application and rule.</li>
+<li><strong>The agent's one step, writing the messages, is the largest part of a run's time:</strong> about 6 of its 14 seconds, against a sixth of a second for a decision and hundredths for a script.</li>
 </ul>
 <p><strong>One limit found on the way.</strong> The decisions are fields in the graph, but the hard rules' figures are not: the form check returns all seven as one list, which the server keeps as text inside the step's entry. A query for "every decision with coverage under 1.5" has to parse that text. Having the form check return each hard rule as its own labelled answer would make those fields too; that is a change to the procedure, not to aip.</p>
 </div>
