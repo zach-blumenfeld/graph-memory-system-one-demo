@@ -1,10 +1,26 @@
 # The loan benchmark
 
-One task, done two ways, measured the same way. The task is Lantern Mutual's small-business
-term loan assessment: one written application in, one of four outcomes out. The two ways are a
-**baseline** agent that is handed the SOP and the policy and told to follow them, and an **AIP**
-agent that runs a procedure compiled from the same two documents. The agent is Claude Code in
-both.
+This benchmark tests the ability of the
+[Agent Instruction Protocol](https://github.com/zach-blumenfeld/aip) (AIP) to improve agent
+correctness, policy compliance, inference costs and auditability. We use a simple loan
+application scenario, where an agent (currently Claude Code) follows an SOP and policy rules to
+approve, decline, escalate, or return a customer's loan application. We simulate loan
+applications stratified by difficulty (easy, medium, hard) with known outcomes according to an
+SOP and policy document. We test Claude Code with and without access to AIP using Haiku and
+Sonnet.
+
+## Results
+
+**[`analysis.ipynb`](analysis.ipynb) is the analysis of our runs**: the five key findings, each
+with its evidence, then the method and every variant side by side. [`analysis.pdf`](analysis.pdf) is the
+same report as a PDF, and `analysis.html` as a page to open in a browser.
+[Running the notebook](#running-the-notebook) says how to produce it from your own runs.
+
+- Finding 1: 100% correctness on the cheapest model.
+- Finding 2: 78% lower inference cost.
+- Finding 3: 25% fewer reasoning tokens.
+- Finding 4: 100% policy compliance, with every rule check recorded.
+- Finding 5: Complete auditing and analytics.
 
 ## The task
 
@@ -33,7 +49,7 @@ scored, each 0 or 1:
 | `failed_rules` | the set of rule ids equals the expected set (order ignored) |
 | `missing` | the set of missing items equals the expected set (order, case and spacing ignored) |
 | `customer_message` | it passes a scripted rubric: 150 words or fewer, the outcome in the first sentence, no rule ids, and the reasons present (the missing items for a return, the required figure for each failed hard rule, the amount, term and payment for an approval, the credit officer for an escalation) |
-| `officer_message` | it passes its rubric: 150 words or fewer, the outcome in the first sentence, every expected rule id |
+| `officer_message` | it passes its rubric: 150 words or fewer, the outcome in the first sentence, every expected rule id, and the missing items for a return |
 
 Beside them, from what Claude Code reports for the run: tokens (input, cache write, cache read,
 output; thinking tokens are counted inside output and also shown alone), estimated cost at list
@@ -51,11 +67,11 @@ agent is meant to have.
   the container has gone.
 - **Network:** the container is on a Docker network created with `--internal`, which has no
   route out. Its one exit is `bench/proxy.py`, a small HTTPS proxy that allows the hosts on its
-  command line and refuses the rest: `api.anthropic.com` for the baseline, plus the decision
-  model (`api.typesafe.ai`) wherever aip runs. Every connection attempt, allowed or denied, is
+  command line and refuses the rest: `api.anthropic.com`, plus the decision model
+  (`api.typesafe.ai`) when the config has an aip arm. Every connection attempt, allowed or denied, is
   logged and saved as `egress.log` with the results.
-- **Claude Code itself:** started with `--bare`, so no memory, skills, plugins, hooks, MCP
-  servers or `CLAUDE.md` load, and with a fresh home directory. It signs in with
+- **Claude Code itself:** started with `--bare`, so no memory, skills, plugins, hooks or
+  `CLAUDE.md` load, and no MCP servers but the one the `aip-mcp` arm is given, and with a fresh home directory. It signs in with
   `ANTHROPIC_API_KEY` only (bare mode reads nothing else), so runs are billed to that API key.
 
 The keys are passed in the container's environment and are never written to a file. The
@@ -74,7 +90,7 @@ first run builds.
 ```sh
 cd loan-bench-aip-demo
 cp .env.example .env                                      # then put the two keys in it
-python3 bench/run.py bench/configs/floor-ceiling.toml     # run every cell on every application
+python3 bench/run.py bench/configs/tiers-haiku-low.toml   # run every cell on every application
 python3 bench/watch.py                                    # in another terminal: the live screen
 python3 bench/score.py bench/results/<folder>             # the table, scores.csv, summary.json
 ```
@@ -95,6 +111,16 @@ effort = "max"              # passed to `claude --effort`: low, medium, high, xh
 
 Sonnet 5.5 and Haiku 5.5 always think; there is no "off". `low` is the least.
 
+The results in `analysis.ipynb` come from five configs under `bench/configs/`:
+
+| Config | Runs |
+|---|---|
+| `tiers-haiku-low.toml` | Baseline and AIP on Haiku at low effort, 5 runs of each application |
+| `tiers-aip-mcp.toml` | AIP on Haiku at low effort, 5 runs |
+| `tiers-haiku-max.toml` | Baseline and AIP on Haiku at max effort, 2 runs |
+| `tiers-sonnet-low.toml` | Baseline on Sonnet at low effort, 5 runs |
+| `tiers-aip-mcp-sonnet-low.toml` | AIP on Sonnet at low effort, 5 runs |
+
 With tiers in `expected.json`, `score.py` also prints the correct runs for each tier and the
 number of applications where every repeat gave the same answer.
 
@@ -110,16 +136,26 @@ Everything goes to `bench/results/<config>-<time>/`, which git ignores:
 |---|---|
 | `runs/<cell>/<APP>.r<n>.json` | One run: the six-field answer, usage per model, cost, turns, durations, exit code |
 | `runs/<cell>/<APP>.r<n>.transcript.jsonl` | The run's transcript: every message and tool call |
+| `runs/<cell>/<APP>.r<n>.aip-runs.json` | For the aip arms, aip's own record of the run: every step, with what it read and produced, each hard rule's figure and each judgment rule's probability |
+| `runs/<cell>/<APP>.r<n>.filed.json` | For the aip arms, the lines the procedure filed: its decisions, returns and credit officer queue |
+| `runs/<cell>/<APP>.r<n>.extract.json` | For the baseline, written later by `extract.py`: the figures a model read out of the answer |
 | `plan.json`, `config.toml` | The runs planned, and the config as it was |
 | `egress.log` | Every connection the containers attempted |
 | `scores.csv`, `summary.json` | Written by `score.py`: one row per run, and the averages per cell |
 
-## The results
+## Running the notebook
 
-`analysis.html` is the results of our runs as figures and tables; open it in a browser.
-`analysis.ipynb` is the notebook behind it. The run data itself is not in the repository, so to
-run the notebook, run the benchmark first and put your own results folders in the `RUNS` list in
-its first code cell.
+The run data is not in the repository, so `analysis.ipynb` runs only on your own results:
+
+1. Run the five configs above.
+2. Run `bench/extract.py` on each results folder that has a baseline cell.
+3. In the notebook's first code cell, put your results folders in the `RUNS` list and in
+   `RUN_FILES`.
+4. Open it:
+
+```sh
+uv run --with pandas --with matplotlib --with jupyter jupyter lab analysis.ipynb
+```
 
 ## Building the procedure
 
@@ -128,6 +164,9 @@ The AIP arm runs a procedure, and Claude builds it, alone, in a container of its
 ```sh
 python3 bench/build.py --model fable --effort high
 ```
+
+This replaces `built/`, which holds the procedure the results used. `git checkout built` brings
+it back.
 
 - **The prompt** is `bench/prompt-build.md`. It says what the procedure's input and result are,
   which kind of step does each kind of work (a script for the form check, a `For` over the
@@ -156,6 +195,9 @@ the agent had to type the form's text into the run, and sometimes mistyped it.
 |---|---|
 | `run.py` | The runner: one container per run, in parallel |
 | `score.py`, `watch.py` | The scorer and the live screen; both run on the host |
+| `extract.py` | Reads the figures out of each baseline answer with a model, for the notebook's audit questions; needs the `anthropic` package |
+| `load_runs.py` | Posts the aip run files a results folder kept to an aip server, so the runs can be queried |
+| `queries/` | The notebook's analytics questions as Cypher (`queries.json`), the script that runs them over a server's graph, and what they returned (`results.json`) |
 | `build.py`, `prompt-build.md` | The procedure's build |
 | `proxy.py` | The allow-list proxy that is each container's only way out |
 | `Dockerfile.baseline`, `Dockerfile.aip` | The two images |

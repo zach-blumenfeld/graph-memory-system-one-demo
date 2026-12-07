@@ -1,0 +1,336 @@
+[
+ {
+  "question": "How did the runs end? The outcome mix, straight from the step each run took.",
+  "rows": [
+   {
+    "ending": "escalate",
+    "runs": 50
+   },
+   {
+    "ending": "decline",
+    "runs": 45
+   },
+   {
+    "ending": "approve",
+    "runs": 35
+   },
+   {
+    "ending": "return_application",
+    "runs": 20
+   }
+  ]
+ },
+ {
+  "question": "How sure was the decision model on each judgment rule, across every run? The probability that the rule holds.",
+  "rows": [
+   {
+    "rule": "J1",
+    "holds": false,
+    "decisions": 15,
+    "lowest": 0.01,
+    "average": 0.01,
+    "highest": 0.02
+   },
+   {
+    "rule": "J1",
+    "holds": true,
+    "decisions": 70,
+    "lowest": 0.89,
+    "average": 0.97,
+    "highest": 0.99
+   },
+   {
+    "rule": "J2",
+    "holds": false,
+    "decisions": 10,
+    "lowest": 0.09,
+    "average": 0.11,
+    "highest": 0.13
+   },
+   {
+    "rule": "J2",
+    "holds": true,
+    "decisions": 75,
+    "lowest": 0.92,
+    "average": 0.98,
+    "highest": 0.99
+   },
+   {
+    "rule": "J3",
+    "holds": false,
+    "decisions": 10,
+    "lowest": 0.02,
+    "average": 0.05,
+    "highest": 0.07
+   },
+   {
+    "rule": "J3",
+    "holds": true,
+    "decisions": 75,
+    "lowest": 0.82,
+    "average": 0.97,
+    "highest": 0.99
+   },
+   {
+    "rule": "J4",
+    "holds": false,
+    "decisions": 5,
+    "lowest": 0.02,
+    "average": 0.02,
+    "highest": 0.02
+   },
+   {
+    "rule": "J4",
+    "holds": true,
+    "decisions": 80,
+    "lowest": 0.83,
+    "average": 0.96,
+    "highest": 0.99
+   },
+   {
+    "rule": "J5",
+    "holds": false,
+    "decisions": 10,
+    "lowest": 0.03,
+    "average": 0.06,
+    "highest": 0.11
+   },
+   {
+    "rule": "J5",
+    "holds": true,
+    "decisions": 75,
+    "lowest": 0.77,
+    "average": 0.9,
+    "highest": 0.95
+   }
+  ]
+ },
+ {
+  "question": "Which approvals were close calls: approved, with a judgment rule's probability under 0.90? The bar is 0.75.",
+  "rows": [
+   {
+    "application": "APP-2210",
+    "rule": "J5",
+    "runs": 5,
+    "lowest": 0.84
+   },
+   {
+    "application": "APP-2201",
+    "rule": "J3",
+    "runs": 2,
+    "lowest": 0.86
+   },
+   {
+    "application": "APP-2006",
+    "rule": "J5",
+    "runs": 2,
+    "lowest": 0.88
+   },
+   {
+    "application": "APP-2110",
+    "rule": "J3",
+    "runs": 1,
+    "lowest": 0.88
+   },
+   {
+    "application": "APP-2110",
+    "rule": "J5",
+    "runs": 2,
+    "lowest": 0.88
+   },
+   {
+    "application": "APP-2110",
+    "rule": "J1",
+    "runs": 1,
+    "lowest": 0.89
+   },
+   {
+    "application": "APP-2201",
+    "rule": "J1",
+    "runs": 1,
+    "lowest": 0.89
+   }
+  ]
+ },
+ {
+  "question": "Does the same application get the same judgment every time? Rules where the probability moved between runs, and whether it crossed the 0.75 bar.",
+  "rows": [
+   {
+    "application": "APP-2005",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.77,
+    "high": 0.87,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2207",
+    "rule": "J3",
+    "runs": 5,
+    "low": 0.82,
+    "high": 0.9,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2201",
+    "rule": "J1",
+    "runs": 5,
+    "low": 0.89,
+    "high": 0.95,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2004",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.84,
+    "high": 0.89,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2201",
+    "rule": "J3",
+    "runs": 5,
+    "low": 0.86,
+    "high": 0.91,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2110",
+    "rule": "J3",
+    "runs": 5,
+    "low": 0.88,
+    "high": 0.92,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2208",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.86,
+    "high": 0.9,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2107",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.07,
+    "high": 0.11,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2004",
+    "rule": "J4",
+    "runs": 5,
+    "low": 0.91,
+    "high": 0.95,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2101",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.9,
+    "high": 0.94,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2104",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.91,
+    "high": 0.95,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2110",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.88,
+    "high": 0.91,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2209",
+    "rule": "J5",
+    "runs": 5,
+    "low": 0.88,
+    "high": 0.91,
+    "crossed_bar": false
+   },
+   {
+    "application": "APP-2008",
+    "rule": "J2",
+    "runs": 5,
+    "low": 0.1,
+    "high": 0.13,
+    "crossed_bar": false
+   }
+  ]
+ },
+ {
+  "question": "Where does a run's time go, step by step?",
+  "rows": [
+   {
+    "step": "write_messages",
+    "kind": "Task_Agent",
+    "times_run": 148,
+    "average_seconds": 5.814
+   },
+   {
+    "step": "judge_rule",
+    "kind": "Decide",
+    "times_run": 425,
+    "average_seconds": 0.157
+   },
+   {
+    "step": "check_form",
+    "kind": "Execute",
+    "times_run": 150,
+    "average_seconds": 0.036
+   },
+   {
+    "step": "escalate",
+    "kind": "Execute",
+    "times_run": 50,
+    "average_seconds": 0.022
+   },
+   {
+    "step": "approve",
+    "kind": "Execute",
+    "times_run": 35,
+    "average_seconds": 0.02
+   },
+   {
+    "step": "decline",
+    "kind": "Execute",
+    "times_run": 45,
+    "average_seconds": 0.019
+   },
+   {
+    "step": "return_application",
+    "kind": "Execute",
+    "times_run": 20,
+    "average_seconds": 0.019
+   },
+   {
+    "step": "list_judgment_rules",
+    "kind": "Execute",
+    "times_run": 85,
+    "average_seconds": 0.014
+   }
+  ]
+ },
+ {
+  "question": "Which version of the procedure and policy made these decisions?",
+  "rows": [
+   {
+    "procedure": "assess_term_loan",
+    "revision": "1",
+    "bundle": "aac0063a7732",
+    "runs": 150
+   }
+  ]
+ }
+]

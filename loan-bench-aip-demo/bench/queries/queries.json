@@ -1,0 +1,44 @@
+[
+ {
+  "question": "How did the runs end? The outcome mix, straight from the step each run took.",
+  "baseline": "Read the outcome field of each saved answer and count. This one is as easy without AIP.",
+  "cypher": "MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]->(e:Entry)\nWHERE r.session IS NOT NULL AND e.step IN ['return_application', 'decline', 'approve', 'escalate']\nRETURN e.step AS ending, count(*) AS runs\nORDER BY runs DESC",
+  "without_aip": "Count a field in the saved answers. No model needed.",
+  "needs_model": "no"
+ },
+ {
+  "question": "How sure was the decision model on each judgment rule, across every run? The probability that the rule holds.",
+  "baseline": "Not recorded. A model has to read each officer note for a stated probability (bench/extract.py, one call per run); Sonnet's notes give a number for all five rules in 16% of runs, and it is the model's own estimate.",
+  "cypher": "MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]->(e:Entry {step: 'judge_rule'})-[:GAVE]->(a:Answer)\nWHERE r.session IS NOT NULL\nWITH 'J' + toString(e.pass + 1) AS rule, a.value AS holds,\n     CASE WHEN a.value THEN (1 + a.confidence) / 2 ELSE (1 - a.confidence) / 2 END AS probability\nRETURN rule, holds, count(*) AS decisions, round(min(probability), 2) AS lowest,\n       round(avg(probability), 2) AS average, round(max(probability), 2) AS highest\nORDER BY rule, holds",
+  "without_aip": "A model reads every run's note, one call a run. A number for all five rules is there in 2% to 85% of runs.",
+  "needs_model": "yes"
+ },
+ {
+  "question": "Which approvals were close calls: approved, with a judgment rule's probability under 0.90? The bar is 0.75.",
+  "baseline": "Not answerable from most records: needs a probability for every rule on every approval.",
+  "cypher": "MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]->(:Entry {step: 'approve'})\nMATCH (r)-[:HAS_ENTRY]->(e:Entry {step: 'judge_rule'})-[:GAVE]->(a:Answer)\nWHERE r.session IS NOT NULL\nWITH r, 'J' + toString(e.pass + 1) AS rule,\n     CASE WHEN a.value THEN (1 + a.confidence) / 2 ELSE (1 - a.confidence) / 2 END AS probability\nWHERE probability < 0.90\nRETURN r.session AS application, rule, count(DISTINCT r) AS runs, round(min(probability), 2) AS lowest\nORDER BY lowest, application, rule",
+  "without_aip": "Not answerable: it needs a probability for every rule on every approval.",
+  "needs_model": "cannot"
+ },
+ {
+  "question": "Does the same application get the same judgment every time? Rules where the probability moved between runs, and whether it crossed the 0.75 bar.",
+  "baseline": "Compare the failed_rules lists of the repeats, which shows a changed answer but not a drifting probability.",
+  "cypher": "MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]->(e:Entry {step: 'judge_rule'})-[:GAVE]->(a:Answer)\nWHERE r.session IS NOT NULL\nWITH r.session AS application, 'J' + toString(e.pass + 1) AS rule,\n     CASE WHEN a.value THEN (1 + a.confidence) / 2 ELSE (1 - a.confidence) / 2 END AS probability\nWITH application, rule, count(*) AS runs, min(probability) AS low, max(probability) AS high\nWHERE high - low >= 0.025\nRETURN application, rule, runs, round(low, 2) AS low, round(high, 2) AS high,\n       low <= 0.75 AND high > 0.75 AS crossed_bar\nORDER BY high - low DESC, application, rule",
+  "without_aip": "Compare the repeats' rule lists in code. Shows a changed answer, not a drifting probability.",
+  "needs_model": "no"
+ },
+ {
+  "question": "Where does a run's time go, step by step?",
+  "baseline": "The trace has one duration for the whole run and one per model call; there are no steps to attribute it to.",
+  "cypher": "MATCH (r:Run {name: 'assess_term_loan'})-[:HAS_ENTRY]->(e:Entry)\nWHERE r.session IS NOT NULL AND e.kind IN ['Execute', 'Decide', 'Task_Agent']\nRETURN e.step AS step, e.kind AS kind, count(*) AS times_run,\n       round(avg(coalesce(e.waited_seconds, e.seconds)), 3) AS average_seconds\nORDER BY average_seconds DESC",
+  "without_aip": "Not answerable: a trace times the whole run and each model call, not the checks.",
+  "needs_model": "cannot"
+ },
+ {
+  "question": "Which version of the procedure and policy made these decisions?",
+  "baseline": "The trace holds the text of the files the agent read. Hash that text in each transcript and compare.",
+  "cypher": "MATCH (r:Run {name: 'assess_term_loan'})\nWHERE r.session IS NOT NULL\nRETURN r.name AS procedure, r.revision AS revision, left(r.bundle_id, 12) AS bundle, count(*) AS runs",
+  "without_aip": "Hash the policy text inside every transcript and compare, in code.",
+  "needs_model": "no"
+ }
+]

@@ -1,4 +1,4 @@
-# The baseline's floor and ceiling on the first eight applications.
+# The baseline's floor and ceiling on the thirty applications.
 applications = "APP-*"
 concurrency = 8
 repeats = 1

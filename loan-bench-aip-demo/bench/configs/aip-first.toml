@@ -1,4 +1,4 @@
-# The AIP arm's first run: the built procedure on the eight applications, cheapest agent,
+# The AIP arm's first run: the built procedure on the thirty applications, cheapest agent,
 # five times each to set beside haiku-low-repeats.toml.
 applications = "APP-*"
 concurrency = 8
